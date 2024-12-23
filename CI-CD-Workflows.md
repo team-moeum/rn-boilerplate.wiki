@@ -1,7 +1,7 @@
 This repository uses GitHub Actions for automated testing, preview builds, and deployment. Here's an overview of our CI/CD pipelines
 
 ## Preview Workflow
-Triggers: Pull Request to `develop` branch (open/sync)
+Triggers: Pull Request to `feat/**` branch (open/sync)
 
 This workflow automates the preview deployment process for pull requests:
 
@@ -13,7 +13,7 @@ This workflow automates the preview deployment process for pull requests:
 <br />
 
 ## Development: Native Workflow
-Triggers: Push(merge) to `develop` branch
+Triggers: Push(merge) to `main` branch
 
 Handles native builds for development
 
@@ -25,7 +25,7 @@ Handles native builds for development
 <br />
 
 ## Production: Native Workflow
-Triggers: Push(merge) to `main` branch
+Triggers: N/A
 
 Manages production releases
 
@@ -43,6 +43,9 @@ EXPO_TOKEN                   # Expo access token
 SLACK_WEBHOOK_URL            # Slack Webhook url
 GOOGLE_PLAY_SERVICE_ACCOUNT  # Base64 encoded Google Play service account key
 APP_STORE_CONNECT_KEY        # Base64 encoded App Store Connect API key
+EAS_PROJECT_ID               # EAS Build Project ID
+IOS_BUNDLE_ID                # IOS Bundle ID(a.b.c)
+ANDROID_PACKAGE_NAME         # Android Package name(a.b.c)
 ```
 
 <br />
