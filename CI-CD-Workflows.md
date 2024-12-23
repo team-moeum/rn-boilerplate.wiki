@@ -1,0 +1,61 @@
+This repository uses GitHub Actions for automated testing, preview builds, and deployment. Here's an overview of our CI/CD pipelines
+
+## Preview Workflow
+Triggers: Pull Request to `develop` branch (open/sync)
+
+This workflow automates the preview deployment process for pull requests:
+
+- ✓ Runs CI checks (tests, linting, etc.)
+- 🔗 Generates preview URL using EAS Update
+- 💬 Posts preview URL as PR comment
+- 📢 Sends notification to Slack with preview URL
+
+<br />
+
+## Development: Native Workflow
+Triggers: Push(merge) to `develop` branch
+
+Handles native builds for development
+
+- 🏷️ Checks for `build-native` label in associated PR
+- 🛠️ Creates development build if label exists
+- 📱 Generates QR codes for iOS and Android
+- 📢 Sends QR codes to Slack for team testing
+
+<br />
+
+## Production: Native Workflow
+Triggers: Push(merge) to `main` branch
+
+Manages production releases
+
+- 🏷️ Checks for `build-native` label in associated PR
+- 📈 Automatically increments version (patch)
+- 🏗️ Creates production builds for iOS and Android
+- 🚀 Submits builds to App Store and Play Store
+- 📢 Sends deployment status to Slack
+
+<br />
+
+## Required Secrets
+```
+EXPO_TOKEN                   # Expo access token
+SLACK_BOT_TOKEN              # Slack bot token
+SLACK_CHANNEL_ID             # Slack channel ID
+GOOGLE_PLAY_SERVICE_ACCOUNT  # Base64 encoded Google Play service account key
+APP_STORE_CONNECT_KEY        # Base64 encoded App Store Connect API key
+```
+
+<br />
+
+## Labels
+`build-native`: Add this label to PRs that include native code changes requiring a new build
+
+<br />
+
+## Version Management
+The production deployment workflow automatically handles version increments
+
+- Increments patch version (e.g., 1.0.0 → 1.0.1)
+- Commits and pushes version changes
+- Creates git tag for the new version
