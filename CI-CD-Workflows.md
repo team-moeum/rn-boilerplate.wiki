@@ -18,6 +18,8 @@ Triggers: Push(merge) to `main` branch
 Handles native builds for development
 
 - 🏷️ Checks for `build-native` label in associated PR
+<img width="383" alt="스크린샷 2024-12-23 오후 10 23 20" src="https://github.com/user-attachments/assets/9db5d3a6-a3c1-4037-a92b-7039e2755364" />
+
 - 🛠️ Creates development build if label exists
 - 📱 Generates QR codes for iOS and Android
 - 📢 Sends QR codes to Slack for team testing
