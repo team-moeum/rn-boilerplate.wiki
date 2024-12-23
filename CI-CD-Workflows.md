@@ -40,8 +40,7 @@ Manages production releases
 ## Required Secrets
 ```
 EXPO_TOKEN                   # Expo access token
-SLACK_BOT_TOKEN              # Slack bot token
-SLACK_CHANNEL_ID             # Slack channel ID
+SLACK_WEBHOOK_URL             # Slack Webhook url
 GOOGLE_PLAY_SERVICE_ACCOUNT  # Base64 encoded Google Play service account key
 APP_STORE_CONNECT_KEY        # Base64 encoded App Store Connect API key
 ```
